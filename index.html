@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZyprusYT BGMI Overlay</title>
+<style>
+*{box-sizing:border-box}
+html,body{
+  width:100%;height:100%;margin:0;overflow:hidden;background:transparent;
+  font-family:Arial,Helvetica,sans-serif;
+}
+body{position:relative}
+.overlay{
+  position:absolute;left:0;right:0;bottom:0;height:150px;
+  padding:12px 18px 16px;
+}
+.topline{
+  position:absolute;left:3%;right:3%;top:4px;height:4px;border-radius:999px;
+  background:linear-gradient(90deg,transparent,#6b4cff,#00d9ff,#6b4cff,transparent);
+  box-shadow:0 0 14px #6b4cff,0 0 24px #00d9ff;
+  animation:pulse 2.2s ease-in-out infinite;
+}
+.panel{
+  position:relative;width:100%;height:100%;overflow:hidden;border-radius:22px;
+  border:1px solid rgba(122,92,255,.75);
+  background:
+    linear-gradient(90deg,rgba(6,8,18,.94),rgba(20,20,48,.90),rgba(6,8,18,.94));
+  box-shadow:inset 0 0 26px rgba(80,35,255,.28),0 0 24px rgba(0,217,255,.16);
+  display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:center;gap:16px;
+  padding:14px 22px;
+}
+.panel:before{
+  content:"";position:absolute;inset:-45%;
+  background:conic-gradient(from 180deg,transparent,rgba(0,217,255,.18),transparent,rgba(122,76,255,.25),transparent);
+  animation:spin 8s linear infinite;
+}
+.panel:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(90deg,transparent 0 48px,rgba(255,255,255,.018) 49px 50px);
+}
+.brand,.message,.cta{position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:62px;height:62px;border-radius:18px;display:grid;place-items:center;
+  font-size:34px;font-weight:900;color:#fff;
+  background:linear-gradient(135deg,#6b4cff,#00d9ff);
+  box-shadow:0 0 22px rgba(107,76,255,.72);
+  animation:float 2.6s ease-in-out infinite;
+}
+.name{font-size:28px;font-weight:900;letter-spacing:2px;color:#fff;text-shadow:0 0 14px rgba(0,217,255,.7)}
+.sub{margin-top:5px;font-size:13px;letter-spacing:4px;color:#b3beff}
+.message{
+  text-align:center;color:#fff;font-size:23px;font-weight:800;letter-spacing:3px;
+  text-shadow:0 0 14px rgba(122,76,255,.8);
+  animation:glow 2s ease-in-out infinite alternate;
+}
+.cta{
+  justify-self:end;display:flex;align-items:center;gap:10px;
+  color:#e3e9ff;font-size:15px;font-weight:700;letter-spacing:1px;
+}
+.dot{
+  width:12px;height:12px;border-radius:50%;background:#ff3b5c;
+  box-shadow:0 0 12px #ff3b5c;animation:live 1.2s ease-in-out infinite;
+}
+.sweep{
+  position:absolute;z-index:1;top:0;left:-25%;width:22%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);
+  transform:skewX(-18deg);animation:sweep 4.5s linear infinite;
+}
+.p{
+  position:absolute;z-index:1;width:5px;height:5px;border-radius:50%;
+  background:#7cecff;box-shadow:0 0 10px #7cecff;opacity:.8;
+  animation:drift 4s linear infinite;
+}
+.p1{left:22%;top:75%}.p2{left:42%;top:26%;animation-delay:.7s}
+.p3{left:61%;top:68%;animation-delay:1.2s}.p4{left:76%;top:30%;animation-delay:1.9s}
+.p5{left:88%;top:72%;animation-delay:2.4s}
+@keyframes pulse{0%,100%{opacity:.55;transform:scaleX(.96)}50%{opacity:1;transform:scaleX(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.03)}}
+@keyframes glow{from{opacity:.78}to{opacity:1}}
+@keyframes live{0%,100%{transform:scale(.85);opacity:.7}50%{transform:scale(1.18);opacity:1}}
+@keyframes sweep{0%{left:-25%}100%{left:115%}}
+@keyframes drift{0%{transform:translateY(20px) scale(.7);opacity:0}25%{opacity:.9}100%{transform:translateY(-75px) scale(1.2);opacity:0}}
+@media(max-width:900px){
+  .overlay{height:126px;padding:10px 12px 14px}
+  .panel{grid-template-columns:1fr 1fr;padding:12px 16px}
+  .message{display:none}
+  .logo{width:52px;height:52px;font-size:28px}
+  .name{font-size:22px}.cta{font-size:12px}
+}
+@media(max-width:560px){
+  .cta span:last-child{display:none}
+  .panel{grid-template-columns:1fr auto}
+  .sub{letter-spacing:2px}
+}
+</style>
+</head>
+<body>
+<div class="overlay">
+  <div class="topline"></div>
+  <div class="panel">
+    <div class="brand">
+      <div class="logo">Z</div>
+      <div>
+        <div class="name">ZYPRUSYT</div>
+        <div class="sub">LIVE • BGMI</div>
+      </div>
+    </div>
+
+    <div class="message">WELCOME TO THE STREAM</div>
+
+    <div class="cta">
+      <span class="dot"></span>
+      <span>SUBSCRIBE &amp; JOIN THE SQUAD</span>
+    </div>
+
+    <div class="sweep"></div>
+    <div class="p p1"></div><div class="p p2"></div><div class="p p3"></div>
+    <div class="p p4"></div><div class="p p5"></div>
+  </div>
+</div>
+</body>
+</html>
